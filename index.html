@@ -12,14 +12,14 @@
     <meta name="theme-color" content="#0b0b0f" />
     <meta
       name="description"
-      content="Aperfeiçoe sua técnica de Gel na Tips com Kamila Martins. Estrutura, simetria e acabamento em um curso online com certificado e acesso vitalício por R$ 49,90."
+      content="Curso online Master Nails de Gel na Tips com Kamila Martins: preparação, aplicação das tips, estrutura, lixamento, acabamento e certificado de conclusão."
     />
     <meta name="robots" content="index, follow" />
     <link
       rel="canonical"
       href="https://landing-page-master-nails.vercel.app/"
     />
-    <title>Curso Gel na Tips | Master Nails — Kamila Martins</title>
+    <title>Curso Online de Gel na Tips | Master Nails — Kamila Martins</title>
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta
@@ -32,12 +32,14 @@
     />
     <meta
       property="og:description"
-      content="Aperfeiçoe sua técnica de Gel na Tips com Kamila Martins. Estrutura, simetria e acabamento em um curso online com certificado e acesso vitalício por R$ 49,90."
+      content="Curso online Master Nails de Gel na Tips com Kamila Martins: preparação, aplicação das tips, estrutura, lixamento, acabamento e certificado de conclusão."
     />
     <meta
       property="og:image"
       content="https://landing-page-master-nails.vercel.app/images/sales/kamila-portrait-v3.webp"
     />
+    <meta property="og:image:alt" content="Retrato de apresentação da instrutora Kamila Martins" />
+    <meta name="twitter:image:alt" content="Retrato de apresentação da instrutora Kamila Martins" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
@@ -45,7 +47,7 @@
     />
     <meta
       name="twitter:description"
-      content="Curso online de Gel na Tips com certificado e acesso imediato e vitalício."
+      content="Aprenda Gel na Tips do preparo ao acabamento com a instrutora Kamila Martins. Curso online com certificado de conclusão."
     />
     <meta
       name="twitter:image"
@@ -60,28 +62,49 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Course",
-        "name": "Chave do Sucesso Master Nails: Gel na Tips",
-        "description": "Curso online de Gel na Tips para aprender do preparo ao acabamento, ministrado por Kamila Martins.",
-        "url": "https://landing-page-master-nails.vercel.app/",
-        "image": "https://landing-page-master-nails.vercel.app/images/sales/kamila-portrait-v3.webp",
-        "offers": {
-          "@type": "Offer",
-          "price": "49.90",
-          "priceCurrency": "BRL",
-          "url": "https://pay.kiwify.com.br/9ohRuBR",
-          "category": "Paid"
-        },
-        "provider": {
-          "@type": "Person",
-          "name": "Kamila Martins",
-          "jobTitle": "Nail Designer e Instrutora"
-        },
-        "hasCourseInstance": {
-          "@type": "CourseInstance",
-          "courseMode": "online",
-          "inLanguage": "pt-BR"
-        }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://landing-page-master-nails.vercel.app/#website",
+            "url": "https://landing-page-master-nails.vercel.app/",
+            "name": "Master Nails — Gel na Tips",
+            "inLanguage": "pt-BR"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://landing-page-master-nails.vercel.app/#webpage",
+            "url": "https://landing-page-master-nails.vercel.app/",
+            "name": "Curso online de Gel na Tips | Master Nails — Kamila Martins",
+            "isPartOf": {
+              "@id": "https://landing-page-master-nails.vercel.app/#website"
+            },
+            "mainEntity": {
+              "@id": "https://landing-page-master-nails.vercel.app/#curso"
+            },
+            "inLanguage": "pt-BR"
+          },
+          {
+            "@type": "Course",
+            "name": "Chave do Sucesso Master Nails: Gel na Tips",
+            "description": "Curso online de Gel na Tips para aprender do preparo ao acabamento, ministrado por Kamila Martins.",
+            "url": "https://landing-page-master-nails.vercel.app/",
+            "image": "https://landing-page-master-nails.vercel.app/images/sales/kamila-portrait-v3.webp",
+            "provider": {
+              "@type": "Person",
+              "name": "Kamila Martins",
+              "jobTitle": "Nail Designer e Instrutora",
+              "@id": "https://landing-page-master-nails.vercel.app/#instrutora",
+              "sameAs": "https://www.instagram.com/espaco_kamilamartins/"
+            },
+            "hasCourseInstance": {
+              "@type": "CourseInstance",
+              "courseMode": "online",
+              "inLanguage": "pt-BR"
+            },
+            "@id": "https://landing-page-master-nails.vercel.app/#curso",
+            "inLanguage": "pt-BR"
+          }
+        ]
       }
     </script>
   </head>

@@ -3,6 +3,13 @@ import salesMarkup from './sales-page.html?raw';
 import { LINK_CHECKOUT, isLinkConfigured, INVESTIMENTO_CONFIG } from './config/courseConfig';
 import { initializeAnalytics, trackCheckoutClick, trackSectionView } from './lib/analytics';
 
+// Render the same configured checkout URL server-side and client-side. This keeps
+// the commercial link usable without JavaScript and avoids hardcoding URLs in markup.
+const checkoutHref = isLinkConfigured(LINK_CHECKOUT)
+  ? LINK_CHECKOUT.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+  : '#inscricao';
+const renderedMarkup = salesMarkup.replace(/__CHECKOUT_URL__/g, () => checkoutHref);
+
 // Versioned, repository-owned markup is rendered on both server and client.
 // It contains no user-supplied HTML and preserves the existing prerender pipeline.
 export default function App() {
@@ -27,8 +34,11 @@ export default function App() {
           const value = INVESTIMENTO_CONFIG.precoConfirmado
             ? Number(INVESTIMENTO_CONFIG.valorPrincipal.replace(',', '.')) : undefined;
           trackCheckoutClick(value);
-          window.location.assign(LINK_CHECKOUT);
-        } else notice('Inscrições em preparação', 'O link de pagamento ainda não está disponível. Nenhum pagamento ou cadastro foi realizado.');
+          // The native anchor handles navigation and modifier keys.
+        } else {
+          event.preventDefault();
+          notice('Inscrições em preparação', 'O link de pagamento ainda não está disponível. Nenhum pagamento ou cadastro foi realizado.');
+        }
       }
       if (target.closest('.close,.close-action') || target === dialog) dialog?.close();
       if (target.closest('.privacy')) notice('Sua privacidade', 'Esta página não possui formulário de cadastro. Utiliza Google Fonts e pode carregar ferramentas de medição quando configuradas. A compra é concluída na Kiwify, conforme a política de privacidade da plataforma.');
@@ -46,5 +56,5 @@ export default function App() {
     root.querySelectorAll('main section').forEach(section => observer?.observe(section));
     return () => { root.removeEventListener('click', onClick); observer?.disconnect(); };
   }, []);
-  return <div ref={page} dangerouslySetInnerHTML={{ __html: salesMarkup }} />;
+  return <div ref={page} dangerouslySetInnerHTML={{ __html: renderedMarkup }} />;
 }

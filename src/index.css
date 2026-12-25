@@ -15,3 +15,6 @@
 .gallery-grid .nail-one img{top:-35.967742%}
 .gallery-grid .nail-two img{top:-200.322581%}
 @media(max-width:600px){.gallery-grid{grid-template-columns:1fr;gap:28px;max-width:440px;margin-inline:auto}.gallery figcaption{font-size:9px;letter-spacing:1.3px;padding-top:13px}.gallery-grid .nail{aspect-ratio:1 / 1}}
+
+/* Educational audience cards keep the sales-page visual rhythm without unverified reviews. */
+.learning-card{border:1px solid #a2738740;background:#2d1b25;padding:25px;border-radius:9px}.learning-card h3{font-size:18px;color:var(--text);margin:0 0 10px}.learning-card p{font-size:15px;margin:0}.mobile-bar a.checkout{background:#ff83b7;color:#250b18;border:0;border-radius:5px;padding:13px 18px;font-size:11px;font-weight:800;text-align:center}

@@ -11,7 +11,9 @@ const markup = render();
 
 if (
   !markup.includes("Pare de tentar acertar.") ||
-  !markup.includes("O que você")
+  !markup.includes("Dúvidas frequentes sobre") ||
+  !markup.includes('id="duvidas"') ||
+  markup.includes("__CHECKOUT_URL__")
 ) {
   throw new Error(
     "A pré-renderização não incluiu o conteúdo esperado da landing page.",
